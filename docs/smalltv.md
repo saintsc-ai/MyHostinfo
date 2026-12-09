@@ -21,6 +21,17 @@ GeekMagic **SmallTV**(Smart Weather Clock)는 ESP8266과 1.54" 화면이 들어�
 > **먼저 확인하세요 — 신판(SDC2)은 이 문서의 파일이 맞지 않습니다.**
 > 원래 펌웨어 설정 페이지의 **Firmware Update (OTA)** 안내가 *"Please use firmware starting with **SDC2**"* 이면 칩이 ESP32-C2(ESP8684)로 바뀐 신판입니다. 이 경우 `SDP-hostinfo-smalltv.bin`도, 제조사 저장소의 `SDP_…bin`도 맞지 않으니 올리지 말고 **[sdc2.md](sdc2.md)**(`SDC2_hostinfo_v1.0.bin`)를 따르세요. 안내가 `SDP`이면 이 문서 그대로입니다.
 
+| 구판 — ESP8266 (이 문서) | 신판 — ESP32-C2 ([sdc2.md](sdc2.md)) |
+|---|---|
+| <img src="images/ultra/6-board-esp12f.jpg" width="260" alt="구판 기판: 은색 금속 뚜껑 모듈 ESP-12F"> | <img src="images/sdc2/1-board.jpg" width="260" alt="신판 기판: 작은 검은 칩과 기판에 새긴 꼬불꼬불한 안테나"> |
+| **은색 금속 뚜껑을 씌운 네모 모듈**(ESP-12F) | **작은 검은 칩**(`ESP8684`) + 기판에 새긴 **꼬불꼬불한 금색 안테나** |
+| 업데이트 안내: 파일 이름 `SDP…` | 업데이트 안내: 파일 이름 `SDC2…` |
+| `bin/SDP-hostinfo-smalltv.bin` | `bin/SDC2_hostinfo_v1.0.bin` |
+
+<img src="images/sdc2/3-ota-sdc2.png" width="360" alt="신판 업데이트 화면: Please use firmware starting with SDC2"> <img src="images/sdc2/2-chip-esp8684.jpg" width="220" alt="신판 칩 확대: ESP8684">
+
+*왼쪽: 신판의 업데이트 화면 — `SDC2`로 시작하는 파일을 요구합니다(그림의 `SDP_V1.1.8…bin`은 순정 화면 Firmware github 버튼에서 받은 구판용 파일이라 **올리면 안 되는** 예). 오른쪽: 신판 칩 `ESP8684` 확대.*
+
 ## 필요한 파일
 
 이 저장소에서 내려받습니다(초록 **Code** 버튼 → **Download ZIP**, 또는 파일마다 열어 **Download raw file**).
@@ -81,7 +92,7 @@ SmallTV는 같은 겉모양이라도 **원래 펌웨어가 두 가지**입니다
 
 ![SmallTV-Ultra 기판 — ESP-12F(ESP8266), 두 종류 모두 같은 칩](images/ultra/6-board-esp12f.jpg)
 
-**A와 겉모양·Wi-Fi 이름이 같은데 신판인 경우**: 같은 "Smart Weather Clock"이라도 Firmware Update (OTA) 안내가 **`SDC2`로 시작하는 파일**을 요구하면 기판이 다릅니다(은색 금속 모듈 대신 작은 검은 칩 `ESP8684`와 기판에 새긴 안테나). 순정 화면의 **Firmware github** 버튼은 [JUZIPi-tech/SD_PRO](https://github.com/JUZIPi-tech/SD_PRO)로 가지만, 거기에는 구판용 `SDP_…bin`만 있고 신판용 파일은 공개돼 있지 않습니다. 신판은 **[sdc2.md](sdc2.md)**를 따르세요.
+**A와 겉모양·Wi-Fi 이름이 같은데 신판인 경우**: 같은 "Smart Weather Clock"이라도 Firmware Update (OTA) 안내가 **`SDC2`로 시작하는 파일**을 요구하면 기판이 다릅니다(은색 금속 모듈 대신 작은 검은 칩 `ESP8684`와 기판에 새긴 안테나 — 위 '먼저 확인하세요'의 사진 비교). 순정 화면의 **Firmware github** 버튼은 [JUZIPi-tech/SD_PRO](https://github.com/JUZIPi-tech/SD_PRO)로 가지만, 거기에는 구판용 `SDP_…bin`만 있고 신판용 파일은 공개돼 있지 않습니다. 신판은 **[sdc2.md](sdc2.md)**를 따르세요.
 
 ### A. Smart Weather Clock (SD Pro)
 

@@ -13,6 +13,17 @@
 | `SDC2`로 시작하는 파일을 쓰라고 함 / `SDC2 V1.2.x` | 가운데 작은 검은 칩 `ESP8684`, 기판에 새긴 꼬불꼬불한 안테나 | **[`bin/SDC2_hostinfo_v1.0.bin`](../bin/SDC2_hostinfo_v1.0.bin)** (이 문서) |
 | `SDP`로 시작하는 파일을 쓰라고 함 / `SD Pro V1.x` | 은색 금속 뚜껑을 씌운 모듈(ESP-12F) | [`bin/SDP-hostinfo-smalltv.bin`](../bin/SDP-hostinfo-smalltv.bin) ([smalltv.md](smalltv.md)) |
 
+| 구판 — ESP8266 ([smalltv.md](smalltv.md)) | 신판 — ESP32-C2 (이 문서) |
+|---|---|
+| <img src="images/ultra/6-board-esp12f.jpg" width="260" alt="구판 기판: 은색 금속 뚜껑 모듈 ESP-12F"> | <img src="images/sdc2/1-board.jpg" width="260" alt="신판 기판: 작은 검은 칩과 기판에 새긴 꼬불꼬불한 안테나"> |
+| **은색 금속 뚜껑을 씌운 네모 모듈**(ESP-12F) | **작은 검은 칩**(`ESP8684`) + 기판에 새긴 **꼬불꼬불한 금색 안테나** |
+| 업데이트 안내: 파일 이름 `SDP…` | 업데이트 안내: 파일 이름 `SDC2…` |
+| `bin/SDP-hostinfo-smalltv.bin` | `bin/SDC2_hostinfo_v1.0.bin` |
+
+<img src="images/sdc2/3-ota-sdc2.png" width="360" alt="신판 업데이트 화면: Please use firmware starting with SDC2"> <img src="images/sdc2/2-chip-esp8684.jpg" width="220" alt="신판 칩 확대: ESP8684">
+
+*왼쪽: 신판의 업데이트 화면 — `SDC2`로 시작하는 파일을 요구합니다(그림의 `SDP_V1.1.8…bin`은 순정 화면 Firmware github 버튼에서 받은 구판용 파일이라 **올리면 안 되는** 예). 오른쪽: 신판 칩 `ESP8684` 확대.*
+
 **주의**
 - **SDC2 시계에 `SDP…`로 시작하는 파일을 올리지 마세요.** 제조사 저장소([JUZIPi-tech/SD_PRO](https://github.com/JUZIPi-tech/SD_PRO))에 있는 `SDP_V1.1.8_….bin`도 ESP8266용이라 SDC2 시계에는 맞지 않습니다. 원래 펌웨어의 업데이트 화면은 파일 이름만 보고 받아 쓰기 때문에, 잘못 올리면 시계가 켜지지 않을 수 있습니다. 이 시계는 USB가 전원 전용이라, 그렇게 되면 케이스를 열고 기판에 선을 연결해야 고칠 수 있습니다.
 - 반대로 `SDC2_hostinfo_v1.0.bin`을 ESP8266 판(SDP)에 올려도 안 됩니다.
