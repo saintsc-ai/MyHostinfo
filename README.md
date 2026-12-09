@@ -17,6 +17,8 @@
 | 화면 | 1.54" 240×240 | 1.54"·1.69"·1.14"·2.0"·2.25" | 1.54"·1.69"·1.14"·2.0"·2.25" |
 | 설치 방법 | **[docs/smalltv.md](docs/smalltv.md)** | **[docs/esp32s3.md](docs/esp32s3.md)** | **[docs/nodemcu.md](docs/nodemcu.md)** |
 
+> **날씨 시계 신판(칩 ESP32-C2, 원래 펌웨어가 `SDC2`로 시작하는 파일을 요구)** 은 SmallTV용 파일이 돌지 않습니다 → **[docs/sdc2.md](docs/sdc2.md)**(`bin/SDC2_hostinfo_v1.0.bin`, 실물 시험 전 첫 판).
+
 **화면 보드 없이 PC 창으로도** 볼 수 있습니다 → **[docs/desktop.md](docs/desktop.md)**(240×240 창, 화면 보드와 같은 그림, 파이썬만 있으면 됨). **하드웨어가 없어도 서버가 정보를 제대로 보내는지 이 창으로 확인할 수 있습니다.**
 
 어느 경우든 상태를 보여 줄 컴퓨터마다 서버 프로그램을 설치합니다 → **[docs/server.md](docs/server.md)**(리눅스·Windows·맥).
@@ -35,10 +37,11 @@
 
 | 경로 | 내용 |
 |---|---|
-| [`bin/`](bin/) | 미리 빌드한 펌웨어(`SDP-hostinfo-smalltv.bin`, `esp32s3-hostinfo-full.bin`, `esp32s3-hostinfo-ota.bin`, `nodemcu-hostinfo.bin`) |
+| [`bin/`](bin/) | 미리 빌드한 펌웨어(`SDP-hostinfo-smalltv.bin`, `SDC2_hostinfo_v1.0.bin`(신판 ESP32-C2), `esp32s3-hostinfo-full.bin`, `esp32s3-hostinfo-ota.bin`, `nodemcu-hostinfo.bin`) |
 | [`server/`](server/) | 서버 프로그램과 설치 스크립트(systemd·작업 스케줄러·launchd) |
 | [`firmware/esp8266/`](firmware/esp8266/) | SmallTV(ESP8266) 펌웨어 소스. NodeMCU + 화면 모듈(`nodemcuv2`)도 빌드됩니다 |
 | [`firmware/esp32s3/`](firmware/esp32s3/) | ESP32-S3 펌웨어 소스 |
+| [`firmware/sdc2/`](firmware/sdc2/) | 날씨 시계 신판(SDC2, ESP32-C2) 펌웨어 소스 — ESP-IDF 5.5.1, `./build.sh` |
 | [`docs/`](docs/) | 설치 문서와 그림 |
 | [`desktop/`](desktop/) | PC 창 앱(`hostinfo_window.py`, 파이썬 tkinter) |
 | [`tools/`](tools/) | 펌웨어 빌드(`build-bin.sh`), 화면 미리보기 그림(`preview.py`, `make-hero.py`) |
@@ -55,6 +58,6 @@ sh tools/build-bin.sh                         # 둘 다 빌드해 bin/ 에(espto
 
 ## 라이선스
 
-[MIT](LICENSE). 펌웨어는 Arduino 코어와 Adafruit GFX·ST7789 라이브러리(BSD)를 씁니다.
+[MIT](LICENSE). 펌웨어는 Arduino 코어와 Adafruit GFX·ST7789 라이브러리(BSD)를 씁니다. SDC2 판의 안전장치는 [sdc2-desk-clock](https://github.com/andrewng77/sdc2-desk-clock)(MIT, `firmware/sdc2/main/LICENSE-sdc2-desk-clock.txt`)에서 가져왔습니다.
 
 펌웨어를 바꾸면 제조사 보증을 받지 못할 수 있습니다. 각자 판단해서 진행하세요.

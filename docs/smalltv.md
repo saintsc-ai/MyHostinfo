@@ -31,6 +31,7 @@ GeekMagic **SmallTV**(Smart Weather Clock)는 ESP8266과 1.54" 화면이 들어�
 
 - **GeekMagic SmallTV**: ESP8266(ESP-12F) 판, 1.54" 240×240 화면. 원래 펌웨어 웹 화면 제목이 "Smart Weather Clock"이고 아래쪽에 **Firmware Update (OTA)** 메뉴가 있는 것입니다.
   - 이 문서는 원래 펌웨어 SD Pro V1.0.6이 든 기기로 시험했습니다. 기판이 ESP32인 판(Pro 등)에는 맞지 않습니다.
+  - **원래 펌웨어 업데이트 화면이 `SDC2`로 시작하는 파일을 요구하는 시계는 칩이 ESP32-C2인 신판입니다.** 이 문서의 파일을 올리지 말고 [sdc2.md](sdc2.md)를 따르세요.
   - 7~8천 원쯤 합니다. 장바구니에 넣어 두고 알뜰장터에서 보면 5천 원 전후로 올라오는 것도 있습니다. 옵션은 **ULTRA**를 고릅니다.
 
     ![알리익스프레스 상품 — 긱매직 슈퍼 쿨 미니 와이파이 데스크탑 디지털 날씨 시계 스테이션, ULTRA-BLACK](images/smalltv-buy.png)
