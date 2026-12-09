@@ -18,13 +18,17 @@ GeekMagic **SmallTV**(Smart Weather Clock)는 ESP8266과 1.54" 화면이 들어�
 
 *화면 그림은 펌웨어의 그리기를 그대로 흉내 내 만든 것입니다(값은 예시).*
 
+> **먼저 확인하세요 — 신판(SDC2)은 이 문서의 파일이 맞지 않습니다.**
+> 원래 펌웨어 설정 페이지의 **Firmware Update (OTA)** 안내가 *"Please use firmware starting with **SDC2**"* 이면 칩이 ESP32-C2(ESP8684)로 바뀐 신판입니다. 이 경우 `SDP-hostinfo-smalltv.bin`도, 제조사 저장소의 `SDP_…bin`도 맞지 않으니 올리지 말고 **[sdc2.md](sdc2.md)**(`SDC2_hostinfo_v1.0.bin`)를 따르세요. 안내가 `SDP`이면 이 문서 그대로입니다.
+
 ## 필요한 파일
 
 이 저장소에서 내려받습니다(초록 **Code** 버튼 → **Download ZIP**, 또는 파일마다 열어 **Download raw file**).
 
 | 파일 | 쓰는 곳 |
 |---|---|
-| [`bin/SDP-hostinfo-smalltv.bin`](../bin/SDP-hostinfo-smalltv.bin) | SmallTV에 올릴 펌웨어 |
+| [`bin/SDP-hostinfo-smalltv.bin`](../bin/SDP-hostinfo-smalltv.bin) | SmallTV에 올릴 펌웨어(ESP8266 판 — 업데이트 안내가 `SDP`) |
+| [`bin/SDC2_hostinfo_v1.0.bin`](../bin/SDC2_hostinfo_v1.0.bin) | 신판(ESP32-C2 — 업데이트 안내가 `SDC2`)에 올릴 펌웨어. 설치는 [sdc2.md](sdc2.md) |
 | [`server/`](../server/) | 서버에서 상태를 보내는 프로그램과 설치 스크립트([server.md](server.md)) |
 
 ## 준비물
@@ -77,6 +81,8 @@ SmallTV는 같은 겉모양이라도 **원래 펌웨어가 두 가지**입니다
 
 ![SmallTV-Ultra 기판 — ESP-12F(ESP8266), 두 종류 모두 같은 칩](images/ultra/6-board-esp12f.jpg)
 
+**A와 겉모양·Wi-Fi 이름이 같은데 신판인 경우**: 같은 "Smart Weather Clock"이라도 Firmware Update (OTA) 안내가 **`SDC2`로 시작하는 파일**을 요구하면 기판이 다릅니다(은색 금속 모듈 대신 작은 검은 칩 `ESP8684`와 기판에 새긴 안테나). 순정 화면의 **Firmware github** 버튼은 [JUZIPi-tech/SD_PRO](https://github.com/JUZIPi-tech/SD_PRO)로 가지만, 거기에는 구판용 `SDP_…bin`만 있고 신판용 파일은 공개돼 있지 않습니다. 신판은 **[sdc2.md](sdc2.md)**를 따르세요.
+
 ### A. Smart Weather Clock (SD Pro)
 
 1. 전원을 넣고, 휴대폰 Wi-Fi 목록에서 **`Smart Weather Clock`**에 붙습니다. '인터넷 없음' 경고가 나와도 그대로 붙어 있습니다.
@@ -114,6 +120,7 @@ SmallTV는 같은 겉모양이라도 **원래 펌웨어가 두 가지**입니다
 
 ### A. Smart Weather Clock (SD Pro)
 
+0. 업데이트 안내 문구가 `SDP`로 시작하는 파일을 요구하는지 봅니다. **`SDC2`이면 여기서 멈추고 [sdc2.md](sdc2.md)로 갑니다.**
 1. 설정 페이지 아래쪽 **Firmware Update (OTA)**에서 파일 선택 → `SDP-hostinfo-smalltv.bin`을 고릅니다.
    - 원래 펌웨어는 이름이 `SDP`로 시작하는 파일만 받습니다. 이 파일은 이미 그렇게 지어 두었으니 이름을 바꾸지 않습니다.
 2. **Start Update**를 누르고, 확인 창에서 확인을 누릅니다.
@@ -282,6 +289,7 @@ OTA 비밀번호를 잊었거나 펌웨어가 망가졌을 때만 씁니다. 필
 어느 쪽이든 이 펌웨어가 돌고 있으면 **Wi-Fi(OTA)**로 되돌릴 수 있습니다. 위 '나중에 펌웨어 업데이트하기'의 espota 명령에서 `-f`에 제조사 파일을 줍니다. 화면이 안 나오거나 Wi-Fi에 못 붙으면 **시리얼**(위 esptool 명령에서 파일만 바꿈)로 합니다.
 
 - **A. Smart Weather Clock (SD Pro)**: [JUZIPi-tech/SD_PRO](https://github.com/JUZIPi-tech/SD_PRO)의 `SDPro_V1.0.x_….bin`.
+- **신판(SDC2)**: 제조사 파일이 없어도 됩니다. 원래 펌웨어가 지워지지 않고 남아 있어 설정 페이지의 **순정 펌웨어로 돌아가기** 또는 전원 뽑기 3번으로 돌아갑니다([sdc2.md](sdc2.md)).
 - **B. SmallTV-Ultra**: [GeekMagicClock/smalltv-ultra](https://github.com/GeekMagicClock/smalltv-ultra)에서 제조사 권장 판 폴더(지금 [Ultra-V9.0.50](https://github.com/GeekMagicClock/smalltv-ultra/tree/main/Ultra-V9.0.50))의 `FW-Smalltv-Ultra-V9.0.50.zip`을 받아 풀고, 안의 펌웨어 `.bin`을 올립니다. 판마다 바뀐 점은 같은 폴더의 `update_history.txt`에 있습니다. 되돌린 뒤 날씨·테마 설정은 제조사 설명서를 따릅니다.
 ## 참고
 
